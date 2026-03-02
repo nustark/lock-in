@@ -175,7 +175,9 @@ def _solve_pose(
 # FocusMonitor
 # ---------------------------------------------------------------------------
 class FocusMonitor:
-    """Core monitor: reads webcam frames, detects head pose, drives the state machine, and controls video playback."""
+    """
+    Core monitor: reads webcam frames, detects head pose, drives the state machine, and controls video playback.
+    """
 
     def __init__(self, video_path: Path) -> None:
         self._player = VideoPlayer(video_path)
@@ -191,7 +193,9 @@ class FocusMonitor:
     # State machine
     # ------------------------------------------------------------------
     def _update_state(self, face_found: bool, is_looking: bool, now: float) -> None:
-        """Advance the FOCUSED → GRACE → DISTRACTED state machine and trigger or stop video accordingly."""
+        """
+        Advance the FOCUSED → GRACE → DISTRACTED state machine and trigger or stop video accordingly.
+        """
         looking = face_found and is_looking
 
         if self._state == State.FOCUSED:
@@ -228,7 +232,9 @@ class FocusMonitor:
     # Main loop
     # ------------------------------------------------------------------
     def run(self) -> None:
-        """Open the webcam, run the detection loop at TARGET_FPS, and clean up on exit."""
+        """
+        Open the webcam, run the detection loop at TARGET_FPS, and clean up on exit.
+        """
         cap = cv2.VideoCapture(0)
         if not cap.isOpened():
             raise RuntimeError(
@@ -324,7 +330,9 @@ class FocusMonitor:
         face_found: bool,
         now: float,
     ) -> None:
-        """Draw state label, head-pose angles, look/away status, and grace/refocus countdown onto the preview frame."""
+        """
+        Draw state label, head-pose angles, look/away status, and grace/refocus countdown onto the preview frame.
+        """
         state_colors = {
             State.FOCUSED:    (0, 200, 0),
             State.GRACE:      (0, 165, 255),
@@ -356,7 +364,9 @@ class FocusMonitor:
                         cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 200, 0), 1)
 
     def stop(self) -> None:
-        """Signal the run loop to exit on the next iteration."""
+        """
+        Signal the run loop to exit on the next iteration.
+        """
         self._running = False
 
 
@@ -364,7 +374,9 @@ class FocusMonitor:
 # main
 # ---------------------------------------------------------------------------
 def main() -> None:
-    """Validate dependencies, wire up signal handlers, and start the focus monitor."""
+    """
+    Validate dependencies, wire up signal handlers, and start the focus monitor.
+    """
     if shutil.which("ffplay") is None:
         raise RuntimeError(
             "ffplay not found on PATH. Install it with: brew install ffmpeg"
