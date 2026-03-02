@@ -20,14 +20,14 @@ from mediapipe.tasks.python.core.base_options import BaseOptions
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-VIDEO_PATH = Path(__file__).parent / "assets" / "annoying1.mp4"
+VIDEO_PATH = Path(__file__).parent / "assets" / "annoying3.mp4"
 MODEL_PATH = Path(__file__).parent / "face_landmarker.task"
 
 GRACE_PERIOD_SECS = 1.5   # unfocused before video starts
 REFOCUS_HOLD_SECS = 0.5   # focused before video stops
 YAW_THRESHOLD = 30.0  # degrees left/right
 PITCH_THRESHOLD = 25.0  # degrees up/down
-NO_FACE_TIMEOUT = 2.0   # seconds with no face = distracted
+NO_FACE_TIMEOUT = 1.0   # seconds with no face = distracted
 TARGET_FPS = 20    # reduces CPU load
 SHOW_PREVIEW = True  # small webcam window with overlay
 
